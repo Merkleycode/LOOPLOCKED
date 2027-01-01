@@ -1,10 +1,10 @@
 use hyper::server::conn::http1;
 use hyper::service::service_fn;
 use hyper_util::rt::TokioIo;
-use loopguard::config::{Config, PricingTable};
-use loopguard::proxy::{handle_request, ProxyState};
-use loopguard::store::SessionStore;
-use loopguard::telemetry::TelemetryEmitter;
+use looplocked::config::{Config, PricingTable};
+use looplocked::proxy::{handle_request, ProxyState};
+use looplocked::store::SessionStore;
+use looplocked::telemetry::TelemetryEmitter;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::net::TcpListener;

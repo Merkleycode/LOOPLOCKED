@@ -1,5 +1,5 @@
 [package]
-name = "loopguard"
+name = "looplocked"
 version = "0.1.0"
 edition = "2021"
 description = "Ultra-low-latency deterministic AI loop detector and circuit breaker reverse proxy"

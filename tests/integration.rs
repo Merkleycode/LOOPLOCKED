@@ -6,15 +6,15 @@ use hyper::service::service_fn;
 use hyper::{Method, Request, Response, StatusCode};
 use hyper_util::client::legacy::{connect::HttpConnector, Client};
 use hyper_util::rt::{TokioExecutor, TokioIo};
-use loopguard::config::{Config, PricingTable};
-use loopguard::detect::{
+use looplocked::config::{Config, PricingTable};
+use looplocked::detect::{
     canonical_json_hash, evaluate_turn, fingerprint_payload, hamming_distance, hash_code_block_ast,
     text_simhash,
 };
-use loopguard::proxy::{handle_request, ProxyState};
-use loopguard::store::SessionStore;
-use loopguard::telemetry::TelemetryEmitter;
-use loopguard::types::{
+use looplocked::proxy::{handle_request, ProxyState};
+use looplocked::store::SessionStore;
+use looplocked::telemetry::TelemetryEmitter;
+use looplocked::types::{
     BreakerStage, InterventionEvent, InterventionStage, Mode, SessionState, TriggerKind,
 };
 use serde_json::{json, Value};
@@ -681,7 +681,7 @@ async fn oversized_body_fails_open_passthrough() {
 
 #[tokio::test]
 async fn responses_route_canonicalization_and_stage1_instructions_injection() {
-    use loopguard::detect::{canonical_json_hash_for_route, ProviderRoute};
+    use looplocked::detect::{canonical_json_hash_for_route, ProviderRoute};
 
     let a = json!({
         "model": "codex",
@@ -735,8 +735,8 @@ async fn responses_route_canonicalization_and_stage1_instructions_injection() {
 
 #[tokio::test]
 async fn anthropic_messages_content_block_normalization_and_system_injection() {
-    use loopguard::detect::{canonical_json_hash_for_route, ProviderRoute};
-    use loopguard::proxy::inject_system_message_for_route;
+    use looplocked::detect::{canonical_json_hash_for_route, ProviderRoute};
+    use looplocked::proxy::inject_system_message_for_route;
 
     let a = json!({
         "model": "claude-sonnet-4",
@@ -878,7 +878,7 @@ async fn anthropic_headers_passthrough_verbatim() {
 
 #[test]
 fn tool_cycle_allowlist_exempts_idempotent_polling() {
-    use loopguard::detect::evaluate_turn_with_allowlist;
+    use looplocked::detect::evaluate_turn_with_allowlist;
 
     let now = Instant::now();
     let mut state = SessionState::new(now);
